@@ -122,7 +122,7 @@ int icmp_echo_receive(int fd)
 	int csum_calc = checksum(icmp, sizeof(struct icmphdr));
 	int received_fd = ntohs(icmp->un.echo.id) - pid;
 	if (csum_recv != csum_calc) {
-		printf("received icmp hdr csum %0X, calc hdr csum %0X\n", csum_recv, csum_calc);
+		printf("received icmp hdr csum %04X, calc hdr csum %04X\n", csum_recv, csum_calc);
 		return -1;
 	} // checksum correct
 	if (icmp->type != ICMP_ECHOREPLY) {
@@ -130,7 +130,7 @@ int icmp_echo_receive(int fd)
 		return -1;
 	} // correct type
 	if (received_fd >= 0) {
-		printf("received_fd: %0X\n", received_fd);
+		printf("received_fd: %d\n", received_fd);
 		return received_fd;
 	} else {
 		printf("incorrect fd: %d\n", received_fd);
