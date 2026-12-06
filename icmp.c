@@ -120,7 +120,7 @@ int icmp_echo_receive(int fd)
 	int csum_recv = icmp->checksum;
 	icmp->checksum = 0; // need to zero before calculating checksum
 	int csum_calc = checksum(icmp, sizeof(struct icmphdr));
-	int received_fd = ntohs(icmp->un.echo.id) - pid;
+	int received_fd = ntohs(icmp->un.echo.id - pid) ;
 	if (csum_recv != csum_calc) {
 		printf("received icmp hdr csum %04X, calc hdr csum %04X\n", csum_recv, csum_calc);
 		return -1;
